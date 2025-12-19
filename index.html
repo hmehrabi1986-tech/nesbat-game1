@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی نسبت‌های مساوی</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#55efc4">
+<style>
+body{
+margin:0;font-family:tahoma;direction:rtl;
+background:linear-gradient(#81ecec,#fab1a0)
+}
+.box{
+margin:20px;background:#fff;padding:20px;
+border-radius:25px;text-align:center
+}
+button{
+width:100%;padding:15px;margin:10px 0;
+font-size:18px;border:none;border-radius:20px
+}
+.green{background:#55efc4}
+.blue{background:#74b9ff}
+.red{background:#ff7675}
+#result{font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🍹 کارخانه آبمیوه‌های رنگی</h2>
+<p>۲ 🍊 : ۳ 🍓<br>کدام نسبت مساوی است؟</p>
+
+<button class="green" onclick="ok(true)">۴ 🍊 : ۶ 🍓</button>
+<button class="blue" onclick="ok(false)">۳ 🍊 : ۳ 🍓</button>
+<button class="red" onclick="ok(false)">۶ 🍊 : ۸ 🍓</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("sw.js");
+}
+function ok(c){
+let r=document.getElementById("result");
+if(c){
+r.innerHTML="🎉 آفرین! درست انتخاب کردی";
+r.style.color="green";
+}else{
+r.innerHTML="❌ دوباره فکر کن";
+r.style.color="red";
+}}
+</script>
+</body>
+</html>
